@@ -1,0 +1,65 @@
+# Build directories & release packages
+build/
+debug/
+release/
+releases/
+dist/
+
+# qmake & CMake generated files
+Makefile
+Makefile.*
+.qmake.stash
+object_script.*
+qmake_qmake_qm_files.qrc
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+compile_commands.json
+build.ninja
+.ninja_*
+
+# Qt Meta-Object & UI Compiler outputs
+moc_*.cpp
+moc_*.h
+moc_predefs.h
+ui_*.h
+qrc_*.cpp
+*.qm
+
+# Compiled binaries & libraries
+*.o
+*.obj
+*.lo
+*.slo
+*.so
+*.so.*
+*.dll
+*.dylib
+*.a
+*.lib
+*.exe
+*.out
+*.app
+cb26
+cb26_tests
+
+# IDE & editor local user settings
+.qtcreator/
+*.pro.user
+*.pro.user.*
+.cache/
+.vscode/*.user
+.idea/
+
+# SQLite runtime journals & local exports
+*.db-shm
+*.db-wal
+*.db-journal
+coffeebreak_rounds_export.csv
+
+# Python helper caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/

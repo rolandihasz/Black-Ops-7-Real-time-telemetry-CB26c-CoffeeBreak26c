@@ -1,0 +1,1707 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1280</width>
+    <height>800</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>CoffeeBreak V1.0 Telemetry Workstation</string>
+  </property>
+  <property name="windowIcon">
+   <iconset resource="icons.qrc">
+    <normaloff>:/icons/icons/database.ico</normaloff>:/icons/icons/database.ico</iconset>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow {
+    background-color: #080a09;
+    color: #e4ebe6;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Roboto', sans-serif;
+    font-size: 11px;
+}
+
+QWidget#centralwidget {
+    background-color: #080a09;
+}
+
+QSplitter::handle {
+    background-color: #1c241f;
+}
+QSplitter::handle:horizontal {
+    width: 3px;
+}
+QSplitter::handle:vertical {
+    height: 3px;
+}
+QSplitter::handle:hover {
+    background-color: #e5a00d;
+}
+
+QFrame[isCard="true"] {
+    background-color: #0e1210;
+    border: 1px solid #222c26;
+    border-radius: 6px;
+}
+QFrame[isCard="true"]:hover {
+    border: 1px solid #35443b;
+}
+
+QWidget#eventLogContainer, QWidget#rightPanelContainer {
+    background-color: #0e1210;
+    border: 1px solid #222c26;
+    border-radius: 6px;
+}
+
+QLabel[isHeader="true"], QLabel#eventLogHeader {
+    color: #e5a00d;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 0.9px;
+    padding: 5px 10px;
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #18201b, stop:1 #101612);
+    border-bottom: 1px solid #243028;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+}
+
+QLabel[isBadge="true"] {
+    background-color: #151c18;
+    color: #9cb0a2;
+    font-size: 9px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 3px;
+    border: 1px solid #2c3830;
+}
+
+QLabel[isVaultKpi="true"] {
+    background-color: #090d0b;
+    border: 1px solid #243028;
+    border-radius: 4px;
+    padding: 3px 6px;
+    font-family: 'Consolas', 'Cascadia Code', monospace;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+QToolBar#mainToolBar {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #151b17, stop:1 #0b0e0c);
+    border-bottom: 1px solid #222c26;
+    spacing: 6px;
+    padding: 3px 8px;
+}
+
+QToolButton {
+    background-color: #161d18;
+    color: #d8e2dc;
+    border: 1px solid #2c3830;
+    border-radius: 5px;
+    padding: 5px 12px;
+    font-size: 11px;
+    font-weight: 500;
+}
+QToolButton:hover {
+    background-color: #202a23;
+    border-color: #e5a00d;
+    color: #fbbf24;
+}
+QToolButton:pressed {
+    background-color: #0e1210;
+    border-color: #b45309;
+    color: #e5a00d;
+}
+
+QPushButton {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #1e2721, stop:1 #141b17);
+    color: #e4ebe6;
+    border: 1px solid #2e3b33;
+    border-radius: 5px;
+    padding: 4px 8px;
+    font-size: 10px;
+    font-weight: 600;
+}
+QPushButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #28342c, stop:1 #1c251f);
+    border-color: #e5a00d;
+    color: #ffffff;
+}
+QPushButton:pressed {
+    background: #101512;
+    border-color: #b45309;
+    color: #fbbf24;
+}
+QPushButton:disabled {
+    background: #101412;
+    border-color: #1c221e;
+    color: #4b554e;
+}
+
+QPushButton#btnLogBreak {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #92400e, stop:1 #78350f);
+    border: 1px solid #e5a00d;
+    color: #fef3c7;
+    font-weight: bold;
+}
+QPushButton#btnLogBreak:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #b45309, stop:1 #92400e);
+    border-color: #fbbf24;
+    color: #ffffff;
+}
+
+QPushButton#btnExportCsv {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #14532d, stop:1 #064e3b);
+    border: 1px solid #22c55e;
+    color: #dcfce7;
+}
+QPushButton#btnExportCsv:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #15803d, stop:1 #14532d);
+    border-color: #4ade80;
+    color: #ffffff;
+}
+
+QPushButton#btnPlotData {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #134e4a, stop:1 #115e59);
+    border: 1px solid #2dd4bf;
+    color: #ccfbf1;
+}
+QPushButton#btnPlotData:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #0f766e, stop:1 #134e4a);
+    border-color: #5eead4;
+    color: #ffffff;
+}
+
+QPushButton#btnLiveFeed, QPushButton#btnVideoToggle {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #064e3b, stop:1 #065f46);
+    border: 1px solid #10b981;
+    color: #34d399;
+    font-weight: bold;
+    padding: 4px 8px;
+}
+QPushButton#btnLiveFeed:hover, QPushButton#btnVideoToggle:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #047857, stop:1 #065f46);
+    border-color: #34d399;
+    color: #ffffff;
+}
+QPushButton#btnLiveFeed:checked, QPushButton#btnVideoToggle:checked {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #065f46, stop:1 #047857);
+    border: 1px solid #34d399;
+    color: #a7f3d0;
+}
+QPushButton#btnLiveFeed:!checked, QPushButton#btnVideoToggle:!checked {
+    background: #171d19;
+    border: 1px solid #4b554e;
+    color: #88968c;
+}
+
+QPushButton#btnDbConnToggle {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #78350f, stop:1 #92400e);
+    border: 1px solid #f59e0b;
+    color: #fef3c7;
+}
+QPushButton#btnDbConnToggle:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #92400e, stop:1 #b45309);
+    border-color: #fbbf24;
+}
+
+QPushButton#btnExit {
+    background: #181f1b;
+    border: 1px solid #3a473f;
+    color: #f87171;
+}
+QPushButton#btnExit:hover {
+    background: #991b1b;
+    border: 1px solid #ef4444;
+    color: #ffffff;
+}
+
+QLineEdit {
+    background-color: #080a09;
+    border: 1px solid #2c3830;
+    border-radius: 4px;
+    padding: 3px 6px;
+    color: #e4ebe6;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 10px;
+}
+QLineEdit:focus {
+    border: 1px solid #e5a00d;
+    background-color: #0e1210;
+}
+QLineEdit[readOnly="true"] {
+    background-color: #060807;
+    border-color: #1f2822;
+    color: #e5a00d;
+}
+
+QComboBox {
+    background-color: #080a09;
+    border: 1px solid #2c3830;
+    border-radius: 4px;
+    padding: 3px 6px;
+    font-size: 10px;
+    font-weight: 600;
+    color: #e4ebe6;
+}
+QComboBox:hover {
+    border-color: #e5a00d;
+}
+QComboBox QAbstractItemView {
+    background-color: #0e1210;
+    color: #e4ebe6;
+    selection-background-color: #1c251f;
+    selection-color: #fbbf24;
+    border: 1px solid #2c3830;
+}
+
+QTableWidget {
+    background-color: #060807;
+    alternate-background-color: #0b0f0d;
+    color: #d8e2dc;
+    gridline-color: #161f19;
+    border: 1px solid #222c26;
+    border-radius: 4px;
+    font-family: 'Consolas', 'Cascadia Code', 'Courier New', monospace;
+    font-size: 10px;
+    selection-background-color: #173323;
+    selection-color: #fbbf24;
+}
+QHeaderView::section {
+    background-color: #141b17;
+    color: #e5a00d;
+    border: none;
+    border-right: 1px solid #222c26;
+    border-bottom: 1px solid #2c3830;
+    padding: 3px 5px;
+    font-size: 9px;
+    font-weight: bold;
+}
+
+QLabel {
+    color: #c2cfc7;
+    font-size: 11px;
+}
+
+QLabel#statusLabel {
+    background-color: #064e3b;
+    color: #34d399;
+    border: 1px solid #059669;
+    border-radius: 4px;
+    padding: 3px 6px;
+    font-weight: bold;
+    font-size: 10px;
+    letter-spacing: 0.4px;
+}
+
+QGroupBox {
+    background-color: #0e1210;
+    border: 1px solid #222c26;
+    border-radius: 6px;
+    margin-top: 16px;
+    padding: 10px 6px 6px 6px;
+    font-size: 9px;
+    font-weight: bold;
+    color: #e5a00d;
+    letter-spacing: 0.5px;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    left: 8px;
+    top: 2px;
+    padding: 0 4px;
+    background-color: #0e1210;
+    color: #e5a00d;
+}
+
+QTabWidget::pane {
+    border: 1px solid #222c26;
+    background: #0e1210;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+}
+
+QTabBar::tab {
+    background: #111613;
+    border: 1px solid #222c26;
+    border-bottom: none;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    padding: 5px 12px;
+    margin-right: 2px;
+    font-size: 10px;
+    font-weight: 600;
+    color: #8c9e92;
+}
+QTabBar::tab:selected {
+    background: #0e1210;
+    border-color: #e5a00d;
+    border-bottom-color: #0e1210;
+    font-weight: bold;
+    color: #fbbf24;
+}
+QTabBar::tab:hover:!selected {
+    background: #1b231e;
+    color: #e4ebe6;
+}
+
+QPlainTextEdit#eventLogView {
+    background-color: #060807;
+    color: #4ade80;
+    font-family: 'Consolas', 'Cascadia Code', 'Courier New', monospace;
+    font-size: 9pt;
+    border: 1px solid #222c26;
+    border-bottom-left-radius: 5px;
+    border-bottom-right-radius: 5px;
+    selection-background-color: #14532d;
+    selection-color: #86efac;
+    padding: 6px;
+}
+
+QScrollBar:vertical {
+    border: none;
+    background: #060807;
+    width: 8px;
+    margin: 0px;
+}
+QScrollBar::handle:vertical {
+    background: #2c3830;
+    min-height: 20px;
+    border-radius: 4px;
+}
+QScrollBar::handle:vertical:hover {
+    background: #425448;
+}
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+
+QScrollBar:horizontal {
+    border: none;
+    background: #060807;
+    height: 8px;
+}
+QScrollBar::handle:horizontal {
+    background: #2c3830;
+    min-width: 20px;
+    border-radius: 4px;
+}
+QScrollBar::handle:horizontal:hover {
+    background: #425448;
+}
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
+    width: 0px;
+}
+
+QStatusBar {
+    background-color: #080a09;
+    border-top: 1px solid #222c26;
+    color: #6b7c70;
+    font-size: 10px;
+}
+</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="mainVBox">
+    <property name="spacing">
+     <number>6</number>
+    </property>
+    <property name="leftMargin">
+     <number>6</number>
+    </property>
+    <property name="topMargin">
+     <number>6</number>
+    </property>
+    <property name="rightMargin">
+     <number>6</number>
+    </property>
+    <property name="bottomMargin">
+     <number>6</number>
+    </property>
+    <item>
+     <widget class="QSplitter" name="vSplitter">
+      <property name="orientation">
+       <enum>Qt::Orientation::Vertical</enum>
+      </property>
+      <property name="childrenCollapsible">
+       <bool>false</bool>
+      </property>
+      <widget class="QSplitter" name="topRowSplitter">
+       <property name="orientation">
+        <enum>Qt::Orientation::Horizontal</enum>
+       </property>
+       <property name="childrenCollapsible">
+        <bool>false</bool>
+       </property>
+       <widget class="QFrame" name="cardVideoFeed">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+          <horstretch>50</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>640</width>
+          <height>360</height>
+         </size>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::Shape::StyledPanel</enum>
+        </property>
+        <property name="isCard" stdset="0">
+         <bool>true</bool>
+        </property>
+        <layout class="QVBoxLayout" name="cardVideoLayout">
+         <property name="spacing">
+          <number>0</number>
+         </property>
+         <property name="leftMargin">
+          <number>0</number>
+         </property>
+         <property name="topMargin">
+          <number>0</number>
+         </property>
+         <property name="rightMargin">
+          <number>0</number>
+         </property>
+         <property name="bottomMargin">
+          <number>0</number>
+         </property>
+         <item>
+          <widget class="QWidget" name="videoHeaderBar" native="true">
+           <layout class="QHBoxLayout" name="videoHeaderLayout">
+            <property name="spacing">
+             <number>6</number>
+            </property>
+            <property name="leftMargin">
+             <number>8</number>
+            </property>
+            <property name="topMargin">
+             <number>4</number>
+            </property>
+            <property name="rightMargin">
+             <number>8</number>
+            </property>
+            <property name="bottomMargin">
+             <number>4</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="videoTitle">
+              <property name="text">
+               <string>LIVE VIDEO STREAM • OBS / EAGLEEYE AI DETECTION</string>
+              </property>
+              <property name="isHeader" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="videoHeaderSpacer">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btnVideoToggle">
+              <property name="toolTip">
+               <string>Toggle Live Video Stream On / Off</string>
+              </property>
+              <property name="text">
+               <string>STREAM ON</string>
+              </property>
+              <property name="icon">
+               <iconset resource="icons.qrc">
+                <normaloff>:/icons/icons/power-switch.svg</normaloff>:/icons/icons/power-switch.svg</iconset>
+              </property>
+              <property name="checkable">
+               <bool>true</bool>
+              </property>
+              <property name="checked">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="VideoFeedWidget" name="videoFeed" native="true">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+       <widget class="QFrame" name="cardSignalChart">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+          <horstretch>25</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>250</width>
+          <height>180</height>
+         </size>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::Shape::StyledPanel</enum>
+        </property>
+        <property name="isCard" stdset="0">
+         <bool>true</bool>
+        </property>
+        <layout class="QVBoxLayout" name="cardSignalLayout">
+         <property name="spacing">
+          <number>0</number>
+         </property>
+         <property name="leftMargin">
+          <number>0</number>
+         </property>
+         <property name="topMargin">
+          <number>0</number>
+         </property>
+         <property name="rightMargin">
+          <number>0</number>
+         </property>
+         <property name="bottomMargin">
+          <number>0</number>
+         </property>
+         <item>
+          <widget class="QWidget" name="signalHeaderBar" native="true">
+           <layout class="QHBoxLayout" name="signalHeaderLayout">
+            <property name="spacing">
+             <number>6</number>
+            </property>
+            <property name="leftMargin">
+             <number>8</number>
+            </property>
+            <property name="topMargin">
+             <number>4</number>
+            </property>
+            <property name="rightMargin">
+             <number>8</number>
+            </property>
+            <property name="bottomMargin">
+             <number>4</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="signalTitle">
+              <property name="text">
+               <string>HIGH-ROUND TARGET ETA &amp; SESSION PLANNER</string>
+              </property>
+              <property name="isHeader" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="signalHeaderSpacer">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QLabel" name="signalBadge">
+              <property name="text">
+               <string>1,200 CAP • BIMODAL ETA</string>
+              </property>
+              <property name="isBadge" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="SignalChart" name="signalChart" native="true">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+       <widget class="QFrame" name="cardWavepacketChart">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+          <horstretch>25</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>250</width>
+          <height>180</height>
+         </size>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::Shape::StyledPanel</enum>
+        </property>
+        <property name="isCard" stdset="0">
+         <bool>true</bool>
+        </property>
+        <layout class="QVBoxLayout" name="cardWaveLayout">
+         <property name="spacing">
+          <number>0</number>
+         </property>
+         <property name="leftMargin">
+          <number>0</number>
+         </property>
+         <property name="topMargin">
+          <number>0</number>
+         </property>
+         <property name="rightMargin">
+          <number>0</number>
+         </property>
+         <property name="bottomMargin">
+          <number>0</number>
+         </property>
+         <item>
+          <widget class="QWidget" name="waveHeaderBar" native="true">
+           <layout class="QHBoxLayout" name="waveHeaderLayout">
+            <property name="spacing">
+             <number>6</number>
+            </property>
+            <property name="leftMargin">
+             <number>8</number>
+            </property>
+            <property name="topMargin">
+             <number>4</number>
+            </property>
+            <property name="rightMargin">
+             <number>8</number>
+            </property>
+            <property name="bottomMargin">
+             <number>4</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="waveTitle">
+              <property name="text">
+               <string>TACTICAL RAD-HOUND RADAR &amp; ALERTS</string>
+              </property>
+              <property name="isHeader" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="waveHeaderSpacer">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QLabel" name="waveBadge">
+              <property name="text">
+               <string>12s KAZIMIR • AUDIO RADAR</string>
+              </property>
+              <property name="isBadge" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="WavepacketChart" name="wavepacketChart" native="true">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </widget>
+      <widget class="QSplitter" name="botRowSplitter">
+       <property name="orientation">
+        <enum>Qt::Orientation::Horizontal</enum>
+       </property>
+       <property name="childrenCollapsible">
+        <bool>false</bool>
+       </property>
+       <widget class="QFrame" name="cardLapTime">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+          <horstretch>30</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>240</width>
+          <height>180</height>
+         </size>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::Shape::StyledPanel</enum>
+        </property>
+        <property name="isCard" stdset="0">
+         <bool>true</bool>
+        </property>
+        <layout class="QVBoxLayout" name="cardLapLayout">
+         <property name="spacing">
+          <number>0</number>
+         </property>
+         <property name="leftMargin">
+          <number>0</number>
+         </property>
+         <property name="topMargin">
+          <number>0</number>
+         </property>
+         <property name="rightMargin">
+          <number>0</number>
+         </property>
+         <property name="bottomMargin">
+          <number>0</number>
+         </property>
+         <item>
+          <widget class="QWidget" name="lapHeaderBar" native="true">
+           <layout class="QHBoxLayout" name="lapHeaderLayout">
+            <property name="spacing">
+             <number>6</number>
+            </property>
+            <property name="leftMargin">
+             <number>8</number>
+            </property>
+            <property name="topMargin">
+             <number>4</number>
+            </property>
+            <property name="rightMargin">
+             <number>8</number>
+            </property>
+            <property name="bottomMargin">
+             <number>4</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="lapTitle">
+              <property name="text">
+               <string>LAP TIME PERFORMANCE EXPANSION</string>
+              </property>
+              <property name="isHeader" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="lapHeaderSpacer">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QLabel" name="lapBadge">
+              <property name="text">
+               <string>HISTORICAL ANALYSIS</string>
+              </property>
+              <property name="isBadge" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="LapTimeChart" name="lapTimeChart" native="true">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+       <widget class="QWidget" name="eventLogContainer">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+          <horstretch>28</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <layout class="QVBoxLayout" name="eventLogLayout">
+         <property name="spacing">
+          <number>0</number>
+         </property>
+         <property name="leftMargin">
+          <number>0</number>
+         </property>
+         <property name="topMargin">
+          <number>0</number>
+         </property>
+         <property name="rightMargin">
+          <number>0</number>
+         </property>
+         <property name="bottomMargin">
+          <number>0</number>
+         </property>
+         <item>
+          <widget class="QWidget" name="logHeaderBar" native="true">
+           <layout class="QHBoxLayout" name="logHeaderLayout">
+            <property name="spacing">
+             <number>6</number>
+            </property>
+            <property name="leftMargin">
+             <number>8</number>
+            </property>
+            <property name="topMargin">
+             <number>4</number>
+            </property>
+            <property name="rightMargin">
+             <number>8</number>
+            </property>
+            <property name="bottomMargin">
+             <number>4</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="eventLogHeader">
+              <property name="text">
+               <string>DIAGNOSTIC &amp; AUDIT EVENT LOG</string>
+              </property>
+              <property name="isHeader" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="logHeaderSpacer">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QLabel" name="logStreamBadge">
+              <property name="text">
+               <string>● LIVE STREAMING</string>
+              </property>
+              <property name="isBadge" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPlainTextEdit" name="eventLogView">
+           <property name="readOnly">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+       <widget class="QWidget" name="rightPanelContainer">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+          <horstretch>42</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <layout class="QHBoxLayout" name="rightPanelHBox">
+         <property name="spacing">
+          <number>6</number>
+         </property>
+         <property name="leftMargin">
+          <number>5</number>
+         </property>
+         <property name="topMargin">
+          <number>5</number>
+         </property>
+         <property name="rightMargin">
+          <number>5</number>
+         </property>
+         <property name="bottomMargin">
+          <number>5</number>
+         </property>
+         <item>
+          <widget class="QTabWidget" name="dbTabs">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+             <horstretch>1</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="currentIndex">
+            <number>0</number>
+           </property>
+           <widget class="QWidget" name="tabSqlite">
+            <attribute name="icon">
+             <iconset resource="icons.qrc">
+              <normaloff>:/icons/icons/sqlite_icon.svg</normaloff>:/icons/icons/sqlite_icon.svg</iconset>
+            </attribute>
+            <attribute name="title">
+             <string>SQLite Run Vault</string>
+            </attribute>
+            <layout class="QVBoxLayout" name="tabSqliteLayout">
+             <property name="spacing">
+              <number>5</number>
+             </property>
+             <property name="leftMargin">
+              <number>6</number>
+             </property>
+             <property name="topMargin">
+              <number>6</number>
+             </property>
+             <property name="rightMargin">
+              <number>6</number>
+             </property>
+             <property name="bottomMargin">
+              <number>6</number>
+             </property>
+             <item>
+              <layout class="QHBoxLayout" name="vaultKpiLayout">
+               <property name="spacing">
+                <number>4</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="kpiPeakRound">
+                 <property name="styleSheet">
+                  <string notr="true">color: #fbbf24;</string>
+                 </property>
+                 <property name="text">
+                  <string>PEAK: --</string>
+                 </property>
+                 <property name="alignment">
+                  <set>Qt::AlignmentFlag::AlignCenter</set>
+                 </property>
+                 <property name="isVaultKpi" stdset="0">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="kpiBestLap">
+                 <property name="styleSheet">
+                  <string notr="true">color: #4ade80;</string>
+                 </property>
+                 <property name="text">
+                  <string>BEST: --</string>
+                 </property>
+                 <property name="alignment">
+                  <set>Qt::AlignmentFlag::AlignCenter</set>
+                 </property>
+                 <property name="isVaultKpi" stdset="0">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="kpiTotalRuns">
+                 <property name="styleSheet">
+                  <string notr="true">color: #e4ebe6;</string>
+                 </property>
+                 <property name="text">
+                  <string>0 RNDS • 0 RUNS</string>
+                 </property>
+                 <property name="alignment">
+                  <set>Qt::AlignmentFlag::AlignCenter</set>
+                 </property>
+                 <property name="isVaultKpi" stdset="0">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="kpiAiConf">
+                 <property name="styleSheet">
+                  <string notr="true">color: #a3e635;</string>
+                 </property>
+                 <property name="text">
+                  <string>AI: --</string>
+                 </property>
+                 <property name="alignment">
+                  <set>Qt::AlignmentFlag::AlignCenter</set>
+                 </property>
+                 <property name="isVaultKpi" stdset="0">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <layout class="QHBoxLayout" name="vaultCtrlLayout">
+               <property name="spacing">
+                <number>4</number>
+               </property>
+               <item>
+                <widget class="QComboBox" name="dbFilterCombo">
+                 <property name="sizePolicy">
+                  <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+                   <horstretch>1</horstretch>
+                   <verstretch>0</verstretch>
+                  </sizepolicy>
+                 </property>
+                 <property name="toolTip">
+                  <string>Select SQLite Telemetry View</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="btnLogBreak">
+                 <property name="toolTip">
+                  <string>Bookmark current round, Essence, ammo &amp; R1000 ETA as a CoffeeBreak stint checkpoint</string>
+                 </property>
+                 <property name="text">
+                  <string>☕ Log Break</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="btnPlotData">
+                 <property name="toolTip">
+                  <string>Replay selected session or stored SQLite rounds into Lap Time &amp; ETA charts</string>
+                 </property>
+                 <property name="text">
+                  <string>Replay ➔ Charts</string>
+                 </property>
+                 <property name="icon">
+                  <iconset resource="icons.qrc">
+                   <normaloff>:/icons/icons/chart-bars.svg</normaloff>:/icons/icons/chart-bars.svg</iconset>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <widget class="QTableWidget" name="dbVaultTable">
+               <property name="alternatingRowColors">
+                <bool>true</bool>
+               </property>
+               <property name="selectionMode">
+                <enum>QAbstractItemView::SelectionMode::SingleSelection</enum>
+               </property>
+               <property name="selectionBehavior">
+                <enum>QAbstractItemView::SelectionBehavior::SelectRows</enum>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <layout class="QHBoxLayout" name="vaultFooterLayout">
+               <property name="spacing">
+                <number>4</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="lblVaultFooter">
+                 <property name="sizePolicy">
+                  <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                   <horstretch>1</horstretch>
+                   <verstretch>0</verstretch>
+                  </sizepolicy>
+                 </property>
+                 <property name="styleSheet">
+                  <string notr="true">font-family: 'Consolas', monospace; font-size: 9px; color: #8c9e92;</string>
+                 </property>
+                 <property name="text">
+                  <string>coffeebreak.db • Ready</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="btnExportCsv">
+                 <property name="toolTip">
+                  <string>Export SQLite round telemetry to CSV</string>
+                 </property>
+                 <property name="text">
+                  <string>Export CSV</string>
+                 </property>
+                 <property name="icon">
+                  <iconset resource="icons.qrc">
+                   <normaloff>:/icons/icons/download.svg</normaloff>:/icons/icons/download.svg</iconset>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="btnOptimizeDb">
+                 <property name="toolTip">
+                  <string>Flush WAL journal, compact SQLite database &amp; refresh ledger</string>
+                 </property>
+                 <property name="text">
+                  <string>Compact</string>
+                 </property>
+                 <property name="icon">
+                  <iconset resource="icons.qrc">
+                   <normaloff>:/icons/icons/sync.svg</normaloff>:/icons/icons/sync.svg</iconset>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="btnDbConnToggle">
+                 <property name="toolTip">
+                  <string>Disconnect or reconnect local SQLite database</string>
+                 </property>
+                 <property name="text">
+                  <string>Disconnect</string>
+                 </property>
+                 <property name="icon">
+                  <iconset resource="icons.qrc">
+                   <normaloff>:/icons/icons/power-switch.svg</normaloff>:/icons/icons/power-switch.svg</iconset>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+            </layout>
+           </widget>
+           <widget class="QWidget" name="tabPostgreSql">
+            <attribute name="icon">
+             <iconset resource="icons.qrc">
+              <normaloff>:/icons/icons/Postgresql.svg</normaloff>:/icons/icons/Postgresql.svg</iconset>
+            </attribute>
+            <attribute name="title">
+             <string>PostgreSQL</string>
+            </attribute>
+            <layout class="QVBoxLayout" name="tabPgLayout">
+             <property name="spacing">
+              <number>6</number>
+             </property>
+             <property name="leftMargin">
+              <number>8</number>
+             </property>
+             <property name="topMargin">
+              <number>8</number>
+             </property>
+             <property name="rightMargin">
+              <number>8</number>
+             </property>
+             <property name="bottomMargin">
+              <number>8</number>
+             </property>
+             <item>
+              <layout class="QHBoxLayout" name="pgHeaderRow">
+               <item>
+                <widget class="QLabel" name="tabPgTitle">
+                 <property name="styleSheet">
+                  <string notr="true">font-size: 11px; font-weight: bold; color: #e5a00d;</string>
+                 </property>
+                 <property name="text">
+                  <string>PostgreSQL Cloud Telemetry Sync</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <spacer name="pgHeaderSpacer">
+                 <property name="orientation">
+                  <enum>Qt::Orientation::Horizontal</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>20</width>
+                   <height>16</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+               <item>
+                <widget class="QLabel" name="pgFutureBadge">
+                 <property name="text">
+                  <string>FUTURE MODULE • STANDBY</string>
+                 </property>
+                 <property name="isBadge" stdset="0">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <widget class="QLabel" name="lblPgRoadmap">
+               <property name="styleSheet">
+                <string notr="true">background-color: #090d0b; border: 1px solid #222c26; border-radius: 4px; padding: 6px; color: #9cb0a2; font-size: 10px;</string>
+               </property>
+               <property name="text">
+                <string>Reserved for upcoming multi-rig telemetry replication, cross-session cloud backup, and global high-round leaderboards via Qt QPSQL.</string>
+               </property>
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <layout class="QGridLayout" name="pgGrid">
+               <property name="horizontalSpacing">
+                <number>6</number>
+               </property>
+               <property name="verticalSpacing">
+                <number>5</number>
+               </property>
+               <item row="0" column="0">
+                <widget class="QLabel" name="lblPgHost">
+                 <property name="styleSheet">
+                  <string notr="true">font-size: 10px; color: #8c9e92;</string>
+                 </property>
+                 <property name="text">
+                  <string>Endpoint:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="1">
+                <widget class="QLineEdit" name="pgHostEdit">
+                 <property name="text">
+                  <string>localhost</string>
+                 </property>
+                 <property name="placeholderText">
+                  <string>pg.lnrsoft.local</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="2">
+                <widget class="QLineEdit" name="pgPortEdit">
+                 <property name="maximumSize">
+                  <size>
+                   <width>60</width>
+                   <height>16777215</height>
+                  </size>
+                 </property>
+                 <property name="text">
+                  <string>5432</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="0">
+                <widget class="QLabel" name="lblPgDb">
+                 <property name="styleSheet">
+                  <string notr="true">font-size: 10px; color: #8c9e92;</string>
+                 </property>
+                 <property name="text">
+                  <string>Database:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="1" colspan="2">
+                <widget class="QLineEdit" name="pgDbEdit">
+                 <property name="text">
+                  <string>coffeebreak_telemetry</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <layout class="QHBoxLayout" name="pgBtnRow">
+               <item>
+                <widget class="QPushButton" name="btnTestPgDriver">
+                 <property name="text">
+                  <string>Check QPSQL Driver</string>
+                 </property>
+                 <property name="icon">
+                  <iconset resource="icons.qrc">
+                   <normaloff>:/icons/icons/cloud.svg</normaloff>:/icons/icons/cloud.svg</iconset>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <spacer name="pgBtnSpacer">
+                 <property name="orientation">
+                  <enum>Qt::Orientation::Horizontal</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>40</width>
+                   <height>20</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <spacer name="spacerPg">
+               <property name="orientation">
+                <enum>Qt::Orientation::Vertical</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>20</width>
+                 <height>40</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+            </layout>
+           </widget>
+          </widget>
+         </item>
+         <item>
+          <widget class="QGroupBox" name="connGroup">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Fixed" vsizetype="Expanding">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>142</width>
+             <height>0</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>154</width>
+             <height>16777215</height>
+            </size>
+           </property>
+           <property name="title">
+            <string>SYS LINK</string>
+           </property>
+           <layout class="QVBoxLayout" name="connLayout">
+            <property name="spacing">
+             <number>4</number>
+            </property>
+            <property name="leftMargin">
+             <number>6</number>
+            </property>
+            <property name="topMargin">
+             <number>6</number>
+            </property>
+            <property name="rightMargin">
+             <number>6</number>
+            </property>
+            <property name="bottomMargin">
+             <number>6</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="lblIntIp">
+              <property name="styleSheet">
+               <string notr="true">font-size: 9px; color: #8c9e92;</string>
+              </property>
+              <property name="text">
+               <string>LAN IP</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLineEdit" name="internalIpEdit">
+              <property name="text">
+               <string>127.0.0.1</string>
+              </property>
+              <property name="readOnly">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblExtIp">
+              <property name="styleSheet">
+               <string notr="true">font-size: 9px; color: #8c9e92;</string>
+              </property>
+              <property name="text">
+               <string>WAN IP</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLineEdit" name="externalIpEdit">
+              <property name="text">
+               <string>Offline</string>
+              </property>
+              <property name="readOnly">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblStatusTitle">
+              <property name="styleSheet">
+               <string notr="true">font-size: 9px; color: #8c9e92;</string>
+              </property>
+              <property name="text">
+               <string>Node Status</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="statusLabel">
+              <property name="text">
+               <string>● ONLINE</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignmentFlag::AlignCenter</set>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btnLiveFeed">
+              <property name="toolTip">
+               <string>Toggle Live Video Feed Active / Paused</string>
+              </property>
+              <property name="text">
+               <string>Stream: ON</string>
+              </property>
+              <property name="icon">
+               <iconset resource="icons.qrc">
+                <normaloff>:/icons/icons/power-switch.svg</normaloff>:/icons/icons/power-switch.svg</iconset>
+              </property>
+              <property name="checkable">
+               <bool>true</bool>
+              </property>
+              <property name="checked">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btnAccount">
+              <property name="text">
+               <string>Account</string>
+              </property>
+              <property name="icon">
+               <iconset resource="icons.qrc">
+                <normaloff>:/icons/icons/lock.svg</normaloff>:/icons/icons/lock.svg</iconset>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btnHelpDesk">
+              <property name="text">
+               <string>GitHub Docs</string>
+              </property>
+              <property name="icon">
+               <iconset resource="icons.qrc">
+                <normaloff>:/icons/icons/question-circle.svg</normaloff>:/icons/icons/question-circle.svg</iconset>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="spacerConn">
+              <property name="orientation">
+               <enum>Qt::Orientation::Vertical</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>10</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btnExit">
+              <property name="text">
+               <string>Exit</string>
+              </property>
+              <property name="icon">
+               <iconset resource="icons.qrc">
+                <normaloff>:/icons/icons/exit.svg</normaloff>:/icons/icons/exit.svg</iconset>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1280</width>
+     <height>21</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+  <widget class="QToolBar" name="mainToolBar">
+   <property name="windowTitle">
+    <string>MainToolbar</string>
+   </property>
+   <property name="movable">
+    <bool>false</bool>
+   </property>
+   <property name="toolButtonStyle">
+    <enum>Qt::ToolButtonStyle::ToolButtonTextBesideIcon</enum>
+   </property>
+   <property name="floatable">
+    <bool>false</bool>
+   </property>
+   <attribute name="toolBarArea">
+    <enum>TopToolBarArea</enum>
+   </attribute>
+   <attribute name="toolBarBreak">
+    <bool>false</bool>
+   </attribute>
+   <addaction name="actionOpenVideo"/>
+   <addaction name="actionPlayVideo"/>
+   <addaction name="actionPauseVideo"/>
+   <addaction name="actionStopVideo"/>
+   <addaction name="actionLiveCamera"/>
+   <addaction name="separator"/>
+   <addaction name="actionClearLog"/>
+   <addaction name="separator"/>
+   <addaction name="actionExit"/>
+  </widget>
+  <action name="actionOpenVideo">
+   <property name="icon">
+    <iconset resource="icons.qrc">
+     <normaloff>:/icons/icons/folder-open.svg</normaloff>:/icons/icons/folder-open.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Open Video</string>
+   </property>
+   <property name="toolTip">
+    <string>Open pre-recorded gameplay video file</string>
+   </property>
+  </action>
+  <action name="actionPlayVideo">
+   <property name="icon">
+    <iconset resource="icons.qrc">
+     <normaloff>:/icons/icons/play.svg</normaloff>:/icons/icons/play.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Play</string>
+   </property>
+   <property name="toolTip">
+    <string>Play video &amp; analyse gameplay run</string>
+   </property>
+  </action>
+  <action name="actionPauseVideo">
+   <property name="icon">
+    <iconset resource="icons.qrc">
+     <normaloff>:/icons/icons/pause.svg</normaloff>:/icons/icons/pause.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Pause</string>
+   </property>
+   <property name="toolTip">
+    <string>Pause video playback</string>
+   </property>
+  </action>
+  <action name="actionStopVideo">
+   <property name="icon">
+    <iconset resource="icons.qrc">
+     <normaloff>:/icons/icons/stop.svg</normaloff>:/icons/icons/stop.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Stop</string>
+   </property>
+   <property name="toolTip">
+    <string>Stop playback and reset to start</string>
+   </property>
+  </action>
+  <action name="actionLiveCamera">
+   <property name="icon">
+    <iconset resource="icons.qrc">
+     <normaloff>:/icons/icons/camera.svg</normaloff>:/icons/icons/camera.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Live Stream</string>
+   </property>
+   <property name="toolTip">
+    <string>Switch back to live OBS Virtual Camera</string>
+   </property>
+  </action>
+  <action name="actionClearLog">
+   <property name="icon">
+    <iconset resource="icons.qrc">
+     <normaloff>:/icons/icons/trash.svg</normaloff>:/icons/icons/trash.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Clear Log</string>
+   </property>
+   <property name="toolTip">
+    <string>Clear terminal event log output</string>
+   </property>
+  </action>
+  <action name="actionExit">
+   <property name="icon">
+    <iconset resource="icons.qrc">
+     <normaloff>:/icons/icons/exit.svg</normaloff>:/icons/icons/exit.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Exit</string>
+   </property>
+   <property name="toolTip">
+    <string>Quit CoffeeBreak Telemetry</string>
+   </property>
+  </action>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>VideoFeedWidget</class>
+   <extends>QWidget</extends>
+   <header>videofeedwidget.h</header>
+  </customwidget>
+  <customwidget>
+   <class>SignalChart</class>
+   <extends>QWidget</extends>
+   <header>signalchart.h</header>
+  </customwidget>
+  <customwidget>
+   <class>WavepacketChart</class>
+   <extends>QWidget</extends>
+   <header>wavepacketchart.h</header>
+  </customwidget>
+  <customwidget>
+   <class>LapTimeChart</class>
+   <extends>QWidget</extends>
+   <header>laptimechart.h</header>
+  </customwidget>
+ </customwidgets>
+ <resources>
+  <include location="icons.qrc"/>
+ </resources>
+ <connections/>
+</ui>
